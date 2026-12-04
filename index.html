@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Fire Aim Training</title>
+<style>
+body {
+  background:#10131c;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  margin:0;
+}
+h1 {color:#ffbd24}
+#arena {
+  height:65vh;
+  position:relative;
+  background:#20283a;
+  margin:15px;
+  border-radius:15px;
+  overflow:hidden;
+}
+#target {
+  position:absolute;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:#ff3030;
+  border:5px solid white;
+  display:none;
+  touch-action:manipulation;
+}
+button {
+  background:#ffbd24;
+  border:0;
+  padding:14px 25px;
+  border-radius:12px;
+  font-weight:bold;
+  font-size:17px;
+}
+</style>
+</head>
+<body>
+<h1>🎯 AIM TRAINING</h1>
+<p>Entrena tu precisión</p>
+<p>Puntos: <span id="score">0</span></p>
+<p>Tiempo: <span id="time">30</span>s</p>
+<button onclick="start()">EMPEZAR</button>
+<div id="arena">
+<div id="target" onclick="hit()"></div>
+</div>
+<script>
+let score=0, time=30, timer;
+const target=document.getElementById("target");
+const arena=document.getElementById("arena");
+
+function move(){
+ let x=Math.random()*(arena.clientWidth-65);
+ let y=Math.random()*(arena.clientHeight-65);
+ target.style.left=x+"px";
+ target.style.top=y+"px";
+ target.style.display="block";
+}
+function hit(){
+ score++;
+ document.getElementById("score").textContent=score;
+ move();
+}
+function start(){
+ clearInterval(timer);
+ score=0;
+ time=30;
+ document.getElementById("score").textContent=0;
+ document.getElementById("time").textContent=30;
+ move();
+ timer=setInterval(()=>{
+ time--;
+ document.getElementById("time").textContent=time;
+ if(time<=0){
+ clearInterval(timer);
+ target.style.display="none";
+ alert("¡Terminaste! Puntos: "+score);
+ }
+ },1000);
+}
+</script>
+</body>
+</html>
